@@ -1,0 +1,42 @@
+﻿
+
+@{
+    ViewBag.Title = "About";
+    var users = ViewData["Users"] as List<MVC_Sample_Application.Models.UserViewModel>;
+    //var informations = (List<string>)@ViewData["information"];
+
+}
+<main aria-labelledby="title">
+    <h1>@TempData["title"]</h1>
+    <h2 id="title">@ViewBag.Title</h2>
+    <h3>1. @ViewBag.Message</h3>
+    <h3>2. @ViewData["Message"]</h3>
+    <p>myIntegerValue --> @ViewData["myIntegerValue"]</p>
+    <p>myIntegerValue2 --> @ViewBag.myIntegerValue2</p>
+
+    <p>Use this area to provide additional information.</p>
+
+    @foreach (var i in @ViewData["information"] as List<string>)
+    {
+        <p>@i</p>
+    }
+
+    @foreach (var i in ViewBag.students)
+    {
+        <p>student: @i</p>
+    }
+
+    @foreach (var user in users)
+    {
+        <p>UserId:   @user.UserId</p>
+        <p>UserName: @user.UserName</p>
+        <p>Company:  @user.Company</p>
+    }
+
+    @Html.HiddenFor(x => x.UserId)
+
+    @{
+        Html.RenderPartial("_address");
+    }
+
+</main>

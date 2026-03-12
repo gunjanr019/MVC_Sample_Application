@@ -1,0 +1,36 @@
+﻿@using MVC_Sample_Application.Models
+@model List<MVC_Sample_Application.Models.BlogViewModel>
+
+
+@{
+    ViewBag.Title = "Blog";
+}
+
+@foreach (BlogViewModel blog in Model)
+{
+    <h2>Blog</h2>
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <img src="@blog.Image" class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+
+                    <h5 class="card-title">Nature</h5>
+                    <p class="card-text">
+                        <small class="text-muted">16 January, 2024 | NATURE </small>
+                    </p>
+                    <p class="card-text gray_font">
+                        @blog.Description
+                        <a href="blog_Nature.html" class="gray_font" target="_blank">
+                            @blog.ReadMore
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+

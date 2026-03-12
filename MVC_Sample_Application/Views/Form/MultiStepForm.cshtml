@@ -1,0 +1,358 @@
+﻿@*@using MVC_Sample_Application.Models*@
+@model MVC_Sample_Application.Models.FormViewModel
+@{
+    ViewBag.Title = "MultiStepForm";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link href="~/Content/Uploads/style.css" rel="stylesheet" type="text/css">
+
+<h2>@ViewBag.Title</h2>
+
+<div class="container-fluid">
+    <div class="d-flex p-2 justify-content-between align-items-center">
+        <div>
+            <a class="navbar-brand text-dark d-flex align-items-center">
+                <img class="me-2" src=@Model.BrandImage alt="circle icon" width="23px">
+                <span><b>@Model.BrandName</b></span>
+            </a>
+        </div>
+
+        <div>
+            <div>
+                @Model.AlreadyMember
+            <a href="#"><b>@Model.Login</b></a>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column align-items-center">
+    <div class="mt-4">
+        <h2>@Model.FormHeading</h2>
+    </div>
+
+    <div class="text-secondary">@Model.FormSubHeading</div>
+
+    <div class="pagination_wrap">
+        <nav>
+            <ul class="d-flex list-unstyled align-items-center">
+                <li class="form-steps active">
+                    <span class="rounded-circle  border-secondary form-steps-icon">1</span>
+                    <span>@Model.FormStepGeneralDetails</span>
+                </li>
+
+                <span class="ms-3 me-3">
+                    <hr style="width: 120px; height: 2px;" />
+                </span>
+
+                <li class="form-steps">
+                    <span class="rounded-circle  border-secondary form-steps-icon">2</span>
+                    <span>@Model.FormStepEventDetails</span>
+                </li>
+
+                <span class="ms-3 me-3">
+                    <hr style="width: 120px; height: 2px;" />
+                </span>
+
+                <li class="form-steps">
+                    <span class="rounded-circle  border-secondary form-steps-icon">3</span>
+                    <span>@Model.FormStepPricingAndSubmit</span>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="">
+      
+        <form class="form-field" id="general-details">
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="firstName" required>
+                        @Model.FirstNameLabel<span class="asterisk">*</span>
+                    </label>
+                    <input asp-for="FirstName" class="form-control form-input" id="firstName" type="text" required placeholder="@Model.FirstNamePlaceholder">
+                    <div class="text-danger invalid-feedback" id="firstName-invalid-feedback">
+                        @Model.FirstNameRequiredValidation
+                    </div>
+                    <span asp-validation-for="FirstName"></span>
+                </div>
+
+                <div class="right-side-form">
+                    <label class="form-label" for="lastName"> @Model.LastNameLabel </label>
+                    <input class="form-control form-input" id="lastName" type="text" placeholder="@Model.LastNameLabel">
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="gender"> @Model.GenderLabel <span class="asterisk">*</span></label>
+                    <select class="form-select form-input text-secondary" id="gender" required>
+                        <option selected value=""> @Model.GenderPlaceholder        </option>
+
+                        @foreach (KeyValuePair<string, string> keyValue in @Model.GenderDropdownOption)
+                        {
+                            <option value=@keyValue.Key> @keyValue.Value </option>
+                        }
+
+                    </select>
+                    <div class="text-danger invalid-feedback" id="gender-invalid-feedback"> @Model.GenderRequiredValidation </div>
+                </div>
+
+                <div class="right-side-form">
+                    <label class="form-label" for="dateOfBirth">
+                        @Model.DateOfBirthLabel <span class="asterisk">*</span>
+                    </label>
+                    <input class="form-control form-input" id="dateOfBirth" type="Date"
+                           placeholder="@Model.GenderPlaceholder" required>
+                    <div class="text-danger invalid-feedback" id="dateOfBirth-invalid-feedback"> @Model.DateOfBirthRequiredValidation </div>
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="motherFatherFirstName">
+                        @Model.MotherOrFatherFirstNameLabel <span class="asterisk">*</span>
+                    </label>
+                    <input class="form-control form-input" id="motherFatherFirstName" type="text"
+                           placeholder="@Model.MotherOrFatherFirstNamePlaceholder" required>
+                    <div class="text-danger invalid-feedback" id="motherFatherFirstName-invalid-feedback">
+                        @Model.MotherOrFatherFirstNameRequiredValidation
+                    </div>
+                </div>
+
+                <div class="right-side-form">
+                    <label class="form-label" for="motherFatherLastName"> @Model.MotherOrFatherLastNameLabel </label>
+                    <input class="form-control form-input" id="motherFatherLastName" type="text"
+                           placeholder="@Model.MotherOrFatherLastNamePlaceHolder">
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="emailAddress"> @Model.EmailAddressLabel <span>*</span></label>
+                    <input class="form-control form-input" id="emailAddress" type="email"
+                           placeholder="@Model.EmailAddressPlaceholder" required>
+                    <div class="text-danger invalid-feedback" id="emailAddress-invalid-feedback">
+                        @Model.EmailAddressRequiredValidation
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="pinCode"> @Model.PinCodeLabel <span class="asterisk">*</span></label>
+                    <input class="form-control form-input" id="pinCode" type="text" pattern="[0-9]{6}" maxlength="6"
+                           placeholder="@Model.PinCodePlaceholder" required>
+                    <div class="text-danger invalid-feedback" id="pinCode-invalid-feedback">@Model.PinCodeRequiredValidation</div>
+                </div>
+
+                <div class="right-side-form">
+                    <label class="form-label" for="country"> @Model.CountryLabel <span class="asterisk">*</span></label>
+                    <select class="form-select form-input text-secondary" id="country" name="country" required>
+                        <option selected value=""> @Model.CountryPlaceholder </option>
+                        @foreach (KeyValuePair<string, string> keyValue in Model.CountryDropdownOption)
+                        {
+                            <option value="@keyValue.Key">@keyValue.Value</option>
+                        }
+
+
+                    </select>
+                    <div class="text-danger invalid-feedback" id="country-invalid-feedback">
+                        @Model.CountryRequiredValidation
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="timeZone"> @Model.TimeZoneLabel <span class="asterisk">*</span></label>
+                    <select class="form-select form-input text-secondary" id="timeZone" name="timeZone" required>
+                        <option selected value="">Select</option>
+
+                        @foreach (KeyValuePair<string, string> keyValue in Model.TimeZoneDropDownOption)
+                        {
+                            <option value="@keyValue.Key">@keyValue.Value</option>
+                        }
+
+                    </select>
+                    <div class="text-danger invalid-feedback" id="timeZone-invalid-feedback">
+                        @Model.TimeZoneRequiredValidation
+                    </div>
+                </div>
+
+                <div class="right-side-form">
+                    <label class="form-label" for="phoneNumber">
+                        @Model.PhoneNumberWithCountryCodeLabel <span class="asterisk">*</span>
+                    </label>
+                    <input class="form-control form-input" id="phoneNumber" name="phoneNumber" type="text"
+                           placeholder="@Model.PhoneNumberWithCountryCodePlaceholder" required>
+                    <div class="text-danger invalid-feedback" id="phoneNumber-invalid-feedback">
+                        @Model.PhoneNumberWithCountryCodeRequiredValidation
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex nav-item justify-content-center">
+                <button class="btn btn-submit" id="generalDetailsNextBtn" type="button">@Model.NextButton</button>
+            </div>
+        </form>
+
+        <form class="form-field" id="event-details">
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="seriesName">@Model.SeriesNameLabel<span class="asterisk">*</span></label>
+                    <select class="form-select form-input text-secondary" name="seriesName" id="seriesName" required>
+                        <option selected value="">Select</option>
+
+                        @foreach (KeyValuePair<string, string> keyValue in Model.SeriesNameDropdownOption)
+                        {
+                            <option value="@keyValue.Key">@keyValue.Value</option>
+                        }
+
+                    </select>
+                    <div class="text-danger invalid-feedback" id="seriesName-invalid-feedback">
+                        Please seriews name
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <div>
+                        <label class="form-label">Choose a Festival<span class="asterisk">*</span></label>
+                    </div>
+
+                    @foreach (KeyValuePair<string, string> keyValue in Model.RadioLabel_FestivalOption)
+                    {
+                        <div class="form-check form-check-inline">
+                            <input type="radio" name="festival" value="@keyValue.Key" required>
+                            <label id="@keyValue.Key" for="festival">@keyValue.Value</label>
+                        </div>
+                    }
+                    <div class="text-danger invalid-feedback" id="emailAddress-invalid-feedback">
+                        Please choose
+                        festival
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="left-side-form">
+                    <label class="form-label" for="eventDate">@Model.EventDateLabel<span class="asterisk">*</span></label>
+                    <select class="form-select form-input text-secondary" name="eventDate" id="eventDate" required>
+                        <option selected value="">@Model.EventTimePlaceholder</option>
+
+                        @foreach (KeyValuePair<string, string> keyValue in Model.EventDateDropdownOption)
+                        {
+                            <option value="@keyValue.Key">@keyValue.Value</option>
+                        }
+                    </select>
+                    <div class="text-danger invalid-feedback" id="emailAddress-invalid-feedback">
+                        Please enter
+                        event date
+                    </div>
+                </div>
+
+                <div class="right-side-form">
+                    <label class="form-label" for="eventTime">@Model.EventTimeLabel<span class="asterisk">*</span></label>
+                    <select class="form-select form-input text-secondary" name="eventTime" id="eventTime" required>
+                        <option selected value="">@Model.EventTimePlaceholder</option>
+
+                        @foreach (KeyValuePair<string, string> keyValue in Model.EventTimeDropdownOption)
+                        {
+                            <option value="@keyValue.Key">@keyValue.Value</option>
+                        }
+                    </select>
+                    <div class="text-danger invalid-feedback" id="emailAddress-invalid-feedback">
+                        Please enter
+                        event time
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="form-check">
+                    <input class="form-input" type="checkbox" id="otherWorkshops" value="otherWorkshops" required>
+                    <label for="otherWorkshops"> @Model.CheckboxLabel_OtherWorkshops<span class="asterisk">*</span> </label>
+                </div>
+                <div class="text-danger invalid-feedback ps-5" id="emailAddress-invalid-feedback">
+                    Please tick
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="form-check">
+                    <input class="form-input" type="checkbox" id="scheduledWorkshops" value="scheduledWorkshops" required>
+                    <label for="scheduledWorkshops"> @Model.CheckboxLabel_scheduledWorkshops<span class="asterisk">*</span> </label>
+                </div>
+                <div class="text-danger invalid-feedback ps-5" id="emailAddress-invalid-feedback">
+                    Please tick
+                    option
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center">
+                <button class="btn btn-submit eventDetailsBtn" id="eventDetailsNextBtn" type="button">@Model.NextButton</button>
+            </div>
+        </form>
+
+        <form class="form-field pricing-form" id="pricing-and-submit">
+            <div class="sub-total-wrap p-4">
+                <div>
+                    <h3>@Model.SubTotalBillHeading</h3>
+                </div>
+
+                <div>
+                    <p> @Model.SubTotalBillText </p>
+                </div>
+
+                <div class="d-flex justify-content-between pb-2">
+                    <span>@Model.BillPriceLabel</span>
+                    <span>&#8377;@Model.BillPriceMoney</span>
+                </div>
+
+                <div class="d-flex justify-content-between border-dashed pt-2">
+                    <span>@Model.BillPriceTotalLabel</span>
+                    <span class="text-success">&#8377;@Model.BillPriceTotalMoney</span>
+                </div>
+            </div>
+
+            <div class="mt-3 mb-2">
+                <p class="form-label">
+                    @Model.RadioLabel_Subscribe
+                    <span class="asterisk">*</span>
+                </p>
+                <div class="d-flex flex-column">
+                    <div class="form-check">
+                        <input class="form-input" type="radio" name="subscribe" id="yes" required>
+                        <label for="yes">Yes</label>
+                        <br>
+                        <input class="form-input" type="radio" name="subscribe" id="no" required>
+                        <label for="no">No</label>
+                    </div>
+                    <div class="text-danger invalid-feedback" id="subscribe-invalid-feedback">
+                        Subscribe
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <small class="text-secondary">
+                    <span>*</span>
+                    @Model.Radio_Subscribe_Description
+                </small>
+            </div>
+
+            <div class="d-flex justify-content-center mt-3 mb-2">
+                <button class="btn btn-submit" type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+</div>
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/Uploads/form.js"></script>
+

@@ -1,0 +1,52 @@
+﻿@model MVC_Sample_Application.Models.UserLoginViewModel
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+
+    @*@Html.HiddenFor(x => x.UserId)*@
+    <form method="post">
+        <label for="username">Username</label>
+        <input id="name" name="username" type="text" />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" />
+
+
+
+        <button type="submit" id="submit">Submit</button>
+    </form>
+    <br><br>
+
+</main>
+
+<script>
+    $(document).ready(function () {
+        $("#submit").on("click", function () {
+            GetUserData();
+        });
+
+        function GetUserData() {
+            var userRequestParam = {
+                "Username": $("#name").val(),
+                "Password": $("#password").val()
+            }
+        };
+
+        $.ajax({
+            type: "POST",
+            url: "data/index",
+            data: JSON.stringify(userRequestParam),
+            contentType: "application/json",
+            dataType: "json",
+            success: function () {
+                console.log("success");
+            },
+            error: function (xhr) {
+                console.log(xhr.responseText);
+                alert("Error has occurred..");
+            }
+        });
+    });
+</script>
